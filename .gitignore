@@ -1,0 +1,36 @@
+# config
+.idea/
+*.swp
+*~
+config.php
+.env
+.env.*
+!.env.example
+.vscode/
+..out/
+
+# blast
+*config*.php
+!config.example.php
+
+# local session files
+ssit-private/sessions/
+ssit-*.json
+
+# db dumps and backups
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.orig
+
+# logs
+*.log
+error_log
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+

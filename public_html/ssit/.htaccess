@@ -1,0 +1,29 @@
+# Run the PHP files in this folder with PHP 8.5, leaving the rest of the account alone
+# Only LiteSpeed knows this handler, so other servers skip the block and other hosts should delete it and select PHP 8.5 their own way
+<IfModule LiteSpeed>
+	<FilesMatch "\.php$">
+		SetHandler application/x-httpd-alt-php85
+	</FilesMatch>
+</IfModule>
+
+# Always use HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# index.php is the page, no folder listings
+DirectoryIndex index.php
+Options -Indexes
+
+# Refuse hidden files and anything that is neither index.php nor a page asset
+<FilesMatch "^\.|^error_log$|\.(ini|log|json|md|sql|txt|bak)$">
+	Require all denied
+</FilesMatch>
+
+# Static files must never be read as another type
+<IfModule mod_headers.c>
+	Header always set X-Content-Type-Options "nosniff"
+
+	# Tell browsers to use HTTPS only for a year, no includeSubDomains since other sites on the account may not be HTTPS-only
+	Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>

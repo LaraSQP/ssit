@@ -18,10 +18,12 @@ function ShowPage( PDO $db, array $config, string $error ): void
 
 	$project  = CurrentProject( $db );
 
-	// Each project comes with its number of open tasks, shown in the dropdowns
-	$countSql = 'SELECT p.id, p.name, COUNT(t.taskId) AS openCount FROM projects p'
-	 . " LEFT JOIN tasks t ON (t.projectId = p.id AND t.status = 'opened')"
-	 . ' WHERE p.archived = %d GROUP BY p.id, p.name ORDER BY %s';
+	// Each project comes with its number of open and closed tasks, shown in the dropdowns
+	$countSql = 'SELECT p.id, p.name,'
+		. " COALESCE( SUM( t.status = 'opened' ), 0 ) AS openCount,"
+		. " COALESCE( SUM( t.status = 'closed' ), 0 ) AS closedCount"
+		. ' FROM projects p LEFT JOIN tasks t ON t.projectId = p.id'
+		. ' WHERE p.archived = %d GROUP BY p.id, p.name ORDER BY %s';
 
 	$projects = FetchAllRows( $db, sprintf( $countSql, 0, 'p.id DESC' ) );
 	$archived = FetchAllRows( $db, sprintf( $countSql, 1, 'p.name' ) );

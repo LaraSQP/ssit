@@ -32,7 +32,7 @@
 *
 {
 	scrollbar-width : auto;
-	scrollbar-color : var(--scroll) var(--bg);
+	scrollbar-color : var( --scroll ) var( --bg );
 }
 
 *::-webkit-scrollbar
@@ -44,26 +44,26 @@
 *::-webkit-scrollbar-track,
 *::-webkit-scrollbar-corner
 {
-	background: var(--bg);
+	background : var( --bg );
 }
 
 *::-webkit-scrollbar-thumb
 {
-	background    : var(--scroll);
-	border        : 2px solid var(--bg);
+	background    : var( --scroll );
+	border        : 2px solid var( --bg );
 	border-radius : 6px;
 }
 
 *::-webkit-scrollbar-thumb:hover
 {
-	background: var(--scroll-hi);
+	background : var( --scroll-hi );
 }
 
 body
 {
 	margin           : 10px;
-	background-color : var(--bg);
-	color            : var(--text);
+	background-color : var( --bg );
+	color            : var( --text );
 	font-size        : 0.8em;
 	font-family      : Arial, Helvetica, sans-serif;
 	line-height      : 1.1em;
@@ -71,14 +71,14 @@ body
 
 a
 {
-	color           : var(--link);
+	color           : var( --link );
 	text-decoration : none;
 	outline         : none;
 }
 
 a:hover
 {
-	text-decoration: underline;
+	text-decoration : underline;
 }
 
 .newTask
@@ -86,21 +86,21 @@ a:hover
 	display : none;
 	margin  : 0.5em 0 0 0;
 	padding : 0;
-	border  : 2px double var(--accent);
+	border  : 2px double var( --accent );
 }
 
 .newTask p
 {
-	margin: 0.5em 0em 0.5em 0em;
+	margin : 0.5em 0em 0.5em 0em;
 }
 
 .editTask
 {
-	display : none;
-	margin  : 0 0 0.5em 0;
-	padding : 0;
-	border  : 1px dotted var(--border-hi);
-	background-color: var(--surface);
+	display          : none;
+	margin           : 0 0 0.5em 0;
+	padding          : 0;
+	border           : 1px dotted var( --border-hi );
+	background-color : var( --surface );
 }
 
 .attributes
@@ -108,7 +108,7 @@ a:hover
 	display : none;
 	margin  : 0.5em 0 0 0;
 	padding : 1em;
-	border  : 2px double var(--danger);
+	border  : 2px double var( --danger );
 }
 
 .searchTasks
@@ -121,53 +121,53 @@ a:hover
 
 .smallerfont
 {
-	font-size: 0.8em;
+	font-size : 0.8em;
 }
 
 .largerfont
 {
-	font-size: 1.5em;
+	font-size : 1.5em;
 }
 
 .left
 {
-	float: left;
+	float : left;
 }
 
 .right
 {
-	float: right;
+	float : right;
 }
 
 .topMargin
 {
-	margin-top: 1em;
+	margin-top : 1em;
 }
 
 .leftMargin
 {
-	margin-left: 1em;
+	margin-left : 1em;
 }
 
 .rightPadding
 {
-	padding-right: 1em;
+	padding-right : 1em;
 }
 
 .boldRed
 {
 	font-weight : bold;
-	color       : var(--danger);
+	color       : var( --danger );
 }
 
 .leftPadding
 {
-	padding-left: 1em;
+	padding-left : 1em;
 }
 
 .buttonWidth
 {
-	min-width: 7em;
+	min-width : 7em;
 }
 
 .noPad
@@ -178,7 +178,7 @@ a:hover
 
 .invisible
 {
-	display: none;
+	display : none;
 }
 
 .oneLiner
@@ -190,57 +190,57 @@ a:hover
 
 .noResize
 {
-	resize: none;
+	resize : none;
 }
 
 .wide
 {
-	width: 100%;
+	width : 100%;
 }
 
 .narrow
 {
-	width: 0%;
+	width : 0%;
 }
 
 .em12
 {
-	width: 12em;
+	width : 12em;
 }
 
 .noTop
 {
-	margin: 0em 1em 1em 1em;
+	margin : 0em 1em 1em 1em;
 }
 
 .alignTop
 {
-	vertical-align: top;
+	vertical-align : top;
 }
 
 .alignLeft
 {
-	text-align: left;
+	text-align : left;
 }
 
 .alignRight
 {
-	text-align: right;
+	text-align : right;
 }
 
 .alignCenter
 {
-	text-align: center;
+	text-align : center;
 }
 
 .leftBorder
 {
-	border-left: 2px double #5f9f6a;
+	border-left : 2px double #5f9f6a;
 }
 
 .nowrap
 {
-	white-space: nowrap;
+	white-space : nowrap;
 }
 
 .tasks
@@ -253,34 +253,34 @@ a:hover
 
 .tasks tr
 {
-	border-bottom: 1px solid var(--rule);
+	border-bottom : 1px solid var( --rule );
 }
 
 .tasks td
 {
-	padding: 0.3em 0.6em 0.3em 0.6em;
+	padding : 0.3em 0.6em 0.3em 0.6em;
 }
 
 .tasks th
 {
-	padding: 0.6em;
+	padding : 0.6em;
 }
 
 .hover
 {
-	cursor: pointer;
+	cursor : pointer;
 }
 
 .currentPage
 {
-	background-color : var(--accent-soft);
-	color            : var(--summary);
+	background-color : var( --accent-soft );
+	color            : var( --summary );
 	font-weight      : bold;
 }
 
 .tasksClosed
 {
-	color           : var(--closed);
+	color           : var( --closed );
 	text-decoration : line-through;
 }
 
@@ -299,13 +299,13 @@ a:hover
 /* Takes all the free room, so the buttons after it sit at the right edge */
 .spacer
 {
-	flex: 1;
+	flex : 1;
 }
 
 /* Space between groups of toolbar buttons */
 .gap
 {
-	width: 1em;
+	width : 1em;
 }
 
 /* Square buttons that hold a single codicon */
@@ -318,19 +318,19 @@ a:hover
 
 .icon .codicon
 {
-	vertical-align: middle;
+	vertical-align : middle;
 }
 
 /* The delete task icon keeps the old red */
 .danger
 {
-	color: var(--danger);
+	color : var( --danger );
 }
 
 /* A row whose edit form is open loses its border, as before */
 .tasks tr.editing
 {
-	border-bottom: 0;
+	border-bottom : 0;
 }
 
 /* Pager centered under the list */
@@ -342,7 +342,7 @@ a:hover
 
 .pager td
 {
-	padding: 6px;
+	padding : 6px;
 }
 
 /* Login page */
@@ -360,38 +360,38 @@ a:hover
 h2,
 h3
 {
-	color: var(--summary);
+	color : var( --summary );
 }
 
 .tasks th
 {
-	color: var(--text);
+	color : var( --text );
 }
 
 .tasks td.summary
 {
-	color: var(--summary);
+	color : var( --summary );
 }
 
 /* Closed rows dim their summary too */
 .tasks tr.tasksClosed td.summary
 {
-	color: var(--closed);
+	color : var( --closed );
 }
 
 .tasks tr.task:hover
 {
-	background-color: var(--surface);
+	background-color : var( --surface );
 }
 
 /* Buttons sit close to the page color, the border gives them presence */
 button,
-input[type = "button"],
-input[type = "submit"]
+input[ type = "button" ],
+input[ type = "submit" ]
 {
-	background-color : var(--control);
-	color            : var(--text);
-	border           : 1px solid var(--border);
+	background-color : var( --control );
+	color            : var( --text );
+	border           : 1px solid var( --border );
 	border-radius    : 3px;
 	padding          : 0.25em 0.7em;
 	font             : inherit;
@@ -399,11 +399,11 @@ input[type = "submit"]
 }
 
 button:hover,
-input[type = "button"]:hover,
-input[type = "submit"]:hover
+input[ type = "button" ]:hover,
+input[ type = "submit" ]:hover
 {
-	background-color : var(--control-hi);
-	border-color     : var(--border-hi);
+	background-color : var( --control-hi );
+	border-color     : var( --border-hi );
 }
 
 button:focus-visible,
@@ -411,88 +411,88 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible
 {
-	outline        : 1px solid var(--accent);
+	outline        : 1px solid var( --accent );
 	outline-offset : 1px;
 }
 
 /* The icon rule above sets the padding, keep it after the generic button rule */
 button.icon
 {
-	padding: 0.15em 0.35em;
+	padding : 0.15em 0.35em;
 }
 
 /* Text fields and areas */
-input[type = "text"],
-input[type = "password"],
+input[ type = "text" ],
+input[ type = "password" ],
 textarea
 {
-	background-color : var(--control);
-	color            : var(--summary);
-	border           : 1px solid var(--border);
+	background-color : var( --control );
+	color            : var( --summary );
+	border           : 1px solid var( --border );
 	border-radius    : 3px;
 	padding          : 0.25em 0.4em;
 	font             : inherit;
 }
 
-input[type = "text"]:focus,
-input[type = "password"]:focus,
+input[ type = "text" ]:focus,
+input[ type = "password" ]:focus,
 textarea:focus,
 select:focus
 {
-	border-color: var(--accent);
+	border-color : var( --accent );
 }
 
-input[type = "file"]::file-selector-button
+input[ type = "file" ]::file-selector-button
 {
-	background-color : var(--control);
-	color            : var(--text);
-	border           : 1px solid var(--border);
+	background-color : var( --control );
+	color            : var( --text );
+	border           : 1px solid var( --border );
 	border-radius    : 3px;
 }
 
 /* Dropdowns and list boxes, the native arrow is replaced */
 select
 {
-	background-color : var(--control);
-	color            : var(--summary);
-	border           : 1px solid var(--border);
+	background-color : var( --control );
+	color            : var( --summary );
+	border           : 1px solid var( --border );
 	border-radius    : 3px;
 	padding          : 0.25em 0.4em;
 	font             : inherit;
 }
 
-select:not([size])
+select:not( [ size ] )
 {
 	appearance          : none;
 	padding-right       : 1.8em;
 	cursor              : pointer;
-	background-image    : url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238a96a6' stroke-width='1.5'/%3E%3C/svg%3E");
+	background-image    : url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238a96a6' stroke-width='1.5'/%3E%3C/svg%3E" );
 	background-repeat   : no-repeat;
 	background-position : right 0.6em center;
 }
 
-select:not([size]):hover
+select:not( [ size ] ):hover
 {
-	background-color : var(--control-hi);
-	border-color     : var(--border-hi);
+	background-color : var( --control-hi );
+	border-color     : var( --border-hi );
 }
 
-select[size]
+select[ size ]
 {
-	padding: 0.2em;
+	padding : 0.2em;
 }
 
 option,
 optgroup
 {
-	background-color : var(--surface);
-	color            : var(--summary);
+	background-color : var( --surface );
+	color            : var( --summary );
 }
 
 option:checked
 {
-	background-color : var(--accent-soft);
-	color            : var(--summary);
+	background-color : var( --accent-soft );
+	color            : var( --summary );
 }
 
 /* Project dropdowns, a name column and a right-aligned count column */
@@ -510,10 +510,10 @@ option:checked
 	padding             : 0.25em 1.8em 0.25em 0.4em;
 	font                : inherit;
 	white-space         : nowrap;
-	overflow           : hidden;
-	text-overflow      : ellipsis;
-	color              : var(--summary);
-	background-image    : url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238a96a6' stroke-width='1.5'/%3E%3C/svg%3E");
+	overflow            : hidden;
+	text-overflow       : ellipsis;
+	color               : var( --summary );
+	background-image    : url( "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238a96a6' stroke-width='1.5'/%3E%3C/svg%3E" );
 	background-repeat   : no-repeat;
 	background-position : right 0.6em center;
 }
@@ -521,7 +521,7 @@ option:checked
 /* The "Archived" button reads as a hint */
 #ArchivedSelect > button
 {
-	color: var(--text);
+	color : var( --text );
 }
 
 .dropdown > ul
@@ -538,14 +538,14 @@ option:checked
 	margin           : 2px 0 0 0;
 	padding          : 0.2em 0;
 	list-style       : none;
-	background-color : var(--surface);
-	border           : 1px solid var(--border-hi);
+	background-color : var( --surface );
+	border           : 1px solid var( --border-hi );
 	border-radius    : 3px;
 }
 
-.dropdown > ul[hidden]
+.dropdown > ul[ hidden ]
 {
-	display: none;
+	display : none;
 }
 
 .dropdown li
@@ -555,91 +555,92 @@ option:checked
 	gap             : 1.5em;
 	padding         : 0.2em 0.6em;
 	cursor          : pointer;
-	color           : var(--summary);
+	color           : var( --summary );
 }
 
 .dropdown li.active
 {
-	background-color: var(--accent-soft);
+	background-color : var( --accent-soft );
 }
 
 .dropdown .count
 {
-	color                : var(--text);
+	color                : var( --text );
 	font-variant-numeric : tabular-nums;
+	white-space          : nowrap;
 }
 
 /* Radio buttons and check boxes follow the accent */
-input[type = "radio"],
-input[type = "checkbox"]
+input[ type = "radio" ],
+input[ type = "checkbox" ]
 {
-	accent-color: var(--accent);
+	accent-color : var( --accent );
 }
 
 /* Icon colors, each action has its own muted hue */
 .icon .codicon-add
 {
-	color: #7fbf86;
+	color : #7fbf86;
 }
 
 .icon .codicon-tag
 {
-	color: #d9b86c;
+	color : #d9b86c;
 }
 
 .icon .codicon-search
 {
-	color: #7da6d9;
+	color : #7da6d9;
 }
 
 .icon .codicon-clear-all
 {
-	color: #d9b86c;
+	color : #d9b86c;
 }
 
 .icon .codicon-new-folder
 {
-	color: #7fbf86;
+	color : #7fbf86;
 }
 
 .icon .codicon-rename
 {
-	color: #d9b86c;
+	color : #d9b86c;
 }
 
 .icon .codicon-archive
 {
-	color: #b394d6;
+	color : #b394d6;
 }
 
 .icon .codicon-trash
 {
-	color: var(--danger);
+	color : var( --danger );
 }
 
 .icon .codicon-export,
 .icon .codicon-cloud-upload
 {
-	color: #5fbac6;
+	color : #5fbac6;
 }
 
 .icon .codicon-sign-out
 {
-	color: #8a96a6;
+	color : #8a96a6;
 }
 
 .icon .codicon-copy
 {
-	color: #7da6d9;
+	color : #7da6d9;
 }
 
 .icon .codicon-check
 {
-	color: #7fbf86;
+	color : #7fbf86;
 }
 
 /* Icons light up slightly with the button */
 .icon:hover .codicon
 {
-	filter: brightness(1.25);
+	filter : brightness( 1.25 );
 }

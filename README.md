@@ -14,12 +14,11 @@ Bug reports are welcome. There is no promise of new features.
 
 ```
 /home/youruser/
-  ssit-private/            not served: config, code, templates, template engine
+  ssit-private/            not served: config, code, templates
     config.example.php     copy to config.php and fill in
     app/                   main.php (request flow), db.php (setup and upgrade), auth.php,
                            actions.php, backup.php (export and import), view.php
-    templates/             page.html, login.html
-    tbs/                   TinyButStrong 3.15.3 with the html and navbar plugins 1.1.0
+    templates/             page.php, login.php
     sessions/              created on first run
     error.log              created when PHP logs an error
   public_html/
@@ -77,4 +76,4 @@ Login always on (password hash in config.php, lockout after 5 failures in 15 min
 
 ## Credits
 
-**ssit** bundles **TinyButStrong** and **Codicons**. See [THIRD-PARTY.md](THIRD-PARTY.md) for their authors and licenses.
+**ssit** bundles **Codicons**. See [THIRD-PARTY.md](THIRD-PARTY.md) for their authors and licenses.

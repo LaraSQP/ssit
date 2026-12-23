@@ -550,7 +550,7 @@ $project = $t['project'];
 							aria-label="<?= Escape($stateText) ?>"
 							data-action="toggleStatus"
 							data-task-id="<?= Escape($row['taskId']) ?>">
-							<i class="codicon <?= ($isOpened === true) ? 'codicon-issue-opened' : 'codicon-issue-closed' ?>"></i>
+							<i class="codicon <?= ($isOpened === true) ? 'codicon-play-circle' : 'codicon-check-all' ?>"></i>
 						</button>
 					</td>
 					<td class="invisible description"><?= Escape($row['description']) ?></td>

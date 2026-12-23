@@ -9,7 +9,7 @@
 //   data-toggle="Id"          shows or hides the element with that id
 //   Esc                       closes the open New task, Attributes or Search panel
 //   data-focus="name"         ...then focuses its field with that name
-//   data-action="name"        posts that action, with the element's other data-* values
+//   data-action="name"        posts that action in the background, with the element's other data-* values
 //   data-confirm="text"       ...after the user confirms
 //   data-href="url"           goes to that url
 //   data-import="Id"          opens the file picker with that id
@@ -21,23 +21,32 @@
 'use strict';
 
 document.addEventListener( 'DOMContentLoaded', function()
-{
-	document.addEventListener( 'click', OnClick );
-	document.addEventListener( 'keydown', OnKeyDown );
-	document.addEventListener( 'submit', OnSubmit );
+						   {
+							   document.addEventListener( 'click',   OnClick );
+							   document.addEventListener( 'keydown', OnKeyDown );
+							   document.addEventListener( 'submit',  OnSubmit );
 
+							   BindPage();
+						   } );
+
+
+//------------------------------------------------------------------------------
+// Binds the parts of the page that carry their own listeners
+// Runs on load, and again each time a swap replaces the page body
+function BindPage()
+{
 	// Picking a project makes it current
 	const projects = document.getElementById( 'ProjectSelect' );
 
 	if( projects !== null )
 	{
 		InitDropdown( projects, function( value )
-		{
-			if( value !== projects.dataset.current )
-			{
-				Post( 'selectProject', { id: value } );
-			}
-		} );
+					  {
+						  if( value !== projects.dataset.current )
+						  {
+							  Post( 'selectProject', { id: value } );
+						  }
+					  } );
 	}
 
 	// Picking an archived project unarchives it, after a confirm
@@ -46,12 +55,12 @@ document.addEventListener( 'DOMContentLoaded', function()
 	if( archived !== null )
 	{
 		InitDropdown( archived, function( value )
-		{
-			if( confirm( 'The project will be unarchived and opened.\n\nAre you sure?' ) === true )
-			{
-				Post( 'unarchiveProject', { id: value } );
-			}
-		} );
+					  {
+						  if( confirm( 'The project will be unarchived and opened.\n\nAre you sure?' ) === true )
+						  {
+							  Post( 'unarchiveProject', { id: value } );
+						  }
+					  } );
 	}
 
 	// Choosing a backup file imports it, after a confirm
@@ -60,16 +69,16 @@ document.addEventListener( 'DOMContentLoaded', function()
 	if( importFile !== null )
 	{
 		importFile.addEventListener( 'change', function()
-		{
-			if( ( importFile.files.length > 0 ) && ( confirm( 'All current data will be replaced with the backup.\n\nAre you sure?' ) === true ) )
-			{
-				importFile.form.submit();
-			}
+									 {
+										 if( ( importFile.files.length > 0 ) && ( confirm( 'All current data will be replaced with the backup.\n\nAre you sure?' ) === true ) )
+										 {
+											 importFile.form.submit();
+										 }
 
-			importFile.value = '';
-		} );
+										 importFile.value = '';
+									 } );
 	}
-} );
+}
 
 
 //------------------------------------------------------------------------------
@@ -86,19 +95,19 @@ function InitDropdown( root, OnPick )
 	let active = 0;
 
 	items.forEach( function( item, index )
-	{
-		item.id = root.id + 'Item' + index;
+				   {
+					   item.id = root.id + 'Item' + index;
 
-		item.addEventListener( 'mouseover', function()
-		{
-			Highlight( index );
-		} );
+					   item.addEventListener( 'mouseover', function()
+											  {
+												  Highlight( index );
+											  } );
 
-		item.addEventListener( 'click', function()
-		{
-			Pick( index );
-		} );
-	} );
+					   item.addEventListener( 'click', function()
+											  {
+												  Pick( index );
+											  } );
+				   } );
 
 	function IsOpen()
 	{
@@ -110,9 +119,9 @@ function InitDropdown( root, OnPick )
 		active = Math.min( Math.max( index, 0 ), items.length - 1 );
 
 		items.forEach( function( item, i )
-		{
-			item.classList.toggle( 'active', i === active );
-		} );
+					   {
+						   item.classList.toggle( 'active', i === active );
+					   } );
 
 		button.setAttribute( 'aria-activedescendant', items[ active ].id );
 		items[ active ].scrollIntoView( { block: 'nearest' } );
@@ -126,9 +135,9 @@ function InitDropdown( root, OnPick )
 
 		// Start on the current project, if it is in this list
 		items.forEach( function( item )
-		{
-			item.setAttribute( 'aria-selected', ( item.dataset.value === root.dataset.current ) ? 'true' : 'false' );
-		} );
+					   {
+						   item.setAttribute( 'aria-selected', ( item.dataset.value === root.dataset.current ) ? 'true' : 'false' );
+					   } );
 
 		Highlight( items.findIndex( ( item ) => ( item.dataset.value === root.dataset.current ) ) );
 	}
@@ -149,52 +158,59 @@ function InitDropdown( root, OnPick )
 
 	// A click with detail 0 comes from Enter or Space, so it picks the highlighted item
 	button.addEventListener( 'click', function( event )
-	{
-		if( ( IsOpen() === true ) && ( event.detail === 0 ) )
-		{
-			Pick( active );
-		}
-		else if( IsOpen() === true )
-		{
-			Close();
-		}
-		else
-		{
-			Open();
-		}
-	} );
+							 {
+								 if( ( IsOpen() === true ) && ( event.detail === 0 ) )
+								 {
+									 Pick( active );
+								 }
+								 else if( IsOpen() === true )
+								 {
+									 Close();
+								 }
+								 else
+								 {
+									 Open();
+								 }
+							 } );
 
 	button.addEventListener( 'keydown', function( event )
-	{
-		const moves = { ArrowDown: active + 1, ArrowUp: active - 1, Home: 0, End: items.length - 1 };
+							 {
+								 const moves = { ArrowDown: active + 1, ArrowUp: active - 1, Home: 0, End: items.length - 1 };
 
-		if( ( event.key === 'Escape' ) || ( event.key === 'Tab' ) )
-		{
-			Close();
-		}
-		else if( moves[ event.key ] !== undefined )
-		{
-			event.preventDefault();
+								 if( ( event.key === 'Escape' ) || ( event.key === 'Tab' ) )
+								 {
+									 Close();
+								 }
+								 else if( moves[ event.key ] !== undefined )
+								 {
+									 event.preventDefault();
 
-			if( IsOpen() === false )
-			{
-				Open();
-			}
-			else
-			{
-				Highlight( moves[ event.key ] );
-			}
-		}
-	} );
+									 if( IsOpen() === false )
+									 {
+										 Open();
+									 }
+									 else
+									 {
+										 Highlight( moves[ event.key ] );
+									 }
+								 }
+							 } );
 
 	// A click anywhere else closes the list
-	document.addEventListener( 'click', function( event )
+	// The listener removes itself once a page swap has replaced this dropdown
+	function OnOutsideClick( event )
 	{
-		if( root.contains( event.target ) === false )
+		if( root.isConnected === false )
+		{
+			document.removeEventListener( 'click', OnOutsideClick );
+		}
+		else if( root.contains( event.target ) === false )
 		{
 			Close();
 		}
-	} );
+	}
+
+	document.addEventListener( 'click', OnOutsideClick );
 }
 
 
@@ -278,14 +294,14 @@ function ClosePanels()
 	const ids = [ 'NewTask', 'Attributes', 'SearchTasks' ];
 
 	ids.forEach( function( id )
-	{
-		const panel = document.getElementById( id );
+				 {
+					 const panel = document.getElementById( id );
 
-		if( ( panel !== null ) && ( getComputedStyle( panel ).display !== 'none' ) )
-		{
-			Toggle( id );
-		}
-	} );
+					 if( ( panel !== null ) && ( getComputedStyle( panel ).display !== 'none' ) )
+					 {
+						 Toggle( id );
+					 }
+				 } );
 }
 
 
@@ -293,7 +309,8 @@ function ClosePanels()
 // A types or categories form sends its whole list, in order
 function OnSubmit( event )
 {
-	const listId = event.target.dataset.listForm;
+	const form   = event.target;
+	const listId = form.dataset.listForm;
 
 	if( listId !== undefined )
 	{
@@ -306,47 +323,79 @@ function OnSubmit( event )
 			list.options[ i ].selected = true;
 		}
 	}
+
+	// Sent in the background, so the page does not reload
+	event.preventDefault();
+
+	Send( new URLSearchParams( new FormData( form ) ) );
 }
 
-
 //------------------------------------------------------------------------------
-// Posts an action with the session's token, as a normal form submit
+// Posts an action with the session's token
 function Post( action, values )
 {
-	const form = document.createElement( 'form' );
+	const data = new URLSearchParams();
 
-	form.method = 'post';
-	form.action = 'index.php';
-	form.hidden = true;
-
-	AddField( form, 'csrf', document.querySelector( 'meta[name="csrf"]' ).content );
-	AddField( form, 'action', action );
+	data.append( 'csrf',   document.querySelector( 'meta[name="csrf"]' ).content );
+	data.append( 'action', action );
 
 	for( const name in values )
 	{
 		// The behavior attributes are not data for the server
 		if( name !== 'action' && name !== 'confirm' )
 		{
-			AddField( form, name, values[ name ] );
+			data.append( name, values[ name ] );
 		}
 	}
 
-	document.body.appendChild( form );
-
-	form.submit();
+	Send( data );
 }
 
-function AddField( form, name, value )
+//------------------------------------------------------------------------------
+// Sends the request in the background and swaps in the page the server answers
+// with (the server redirects every action to the page). A request still in
+// flight ignores further clicks. Anything unexpected reloads the page instead,
+// which shows the true state, and covers an expired session and a logout
+let sending = false;
+
+async function Send( data )
 {
-	const input = document.createElement( 'input' );
+	if( sending === true )
+	{
+		return;
+	}
 
-	input.type  = 'hidden';
-	input.name  = name;
-	input.value = value;
+	sending = true;
 
-	form.appendChild( input );
+	try
+	{
+		const response = await fetch( 'index.php', { method: 'POST', body: data } );
+		const next     = new DOMParser().parseFromString( await response.text(), 'text/html' );
+
+		// Only the tracker page has the toolbar, the login page does not
+		if( ( response.ok === false ) || ( next.querySelector( '.toolbar' ) === null ) )
+		{
+			location.reload();
+			return;
+		}
+
+		document.title = next.title;
+
+		document.querySelector( 'meta[name="csrf"]' ).content = next.querySelector( 'meta[name="csrf"]' ).content;
+		document.body.replaceWith( document.adoptNode( next.body ) );
+
+		BindPage();
+	}
+	catch( error )
+	{
+		// The request may or may not have arrived, so show what the server has
+		location.reload();
+	}
+	finally
+	{
+		sending = false;
+	}
 }
-
 
 //------------------------------------------------------------------------------
 // Shows or hides a panel or form, focusing one of its fields when shown
@@ -421,14 +470,14 @@ function CopySummary( button )
 	const icon = button.querySelector( '.codicon' );
 
 	navigator.clipboard.writeText( row.querySelector( '.summary' ).textContent ).then( function()
-	{
-		icon.classList.replace( 'codicon-copy', 'codicon-check' );
+																					   {
+																						   icon.classList.replace( 'codicon-copy', 'codicon-check' );
 
-		setTimeout( function()
-		{
-			icon.classList.replace( 'codicon-check', 'codicon-copy' );
-		}, 1000 );
-	} );
+																						   setTimeout( function()
+																									   {
+																										   icon.classList.replace( 'codicon-check', 'codicon-copy' );
+																									   }, 1000 );
+																					   } );
 }
 
 

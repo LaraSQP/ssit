@@ -14,7 +14,7 @@ $project = $t['project'];
 	<meta name="description" content="ssit, a minimalist single-seater issue tracker." />
 	<meta name="csrf" content="<?= Escape($t['csrf']) ?>" />
 
-	<title>ssit v2.3 - <?= Escape($t['title']) ?></title>
+	<title>ssit v2.4 - <?= Escape($t['title']) ?></title>
 
 	<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 	<link rel="icon" href="assets/favicon.png" sizes="32x32" type="image/png" />

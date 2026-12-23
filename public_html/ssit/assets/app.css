@@ -618,6 +618,17 @@ input[ type = "checkbox" ]
 	color : var( --danger );
 }
 
+/* Status icons, opened is green and closed matches the dimmed closed rows */
+.icon .codicon-issue-opened
+{
+	color : #7fbf86;
+}
+
+.icon .codicon-issue-closed
+{
+	color : var( --closed );
+}
+
 .icon .codicon-export,
 .icon .codicon-cloud-upload
 {

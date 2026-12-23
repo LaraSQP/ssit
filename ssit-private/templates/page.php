@@ -487,10 +487,10 @@ $project = $t['project'];
 					Category<?= Escape($t['arrows']['category']) ?>
 				</th>
 				<th></th>
+				<th></th>
 				<th data-action="sort" data-column="summary" class="alignLeft">
 					Summary<?= Escape($t['arrows']['summary']) ?>
 				</th>
-				<th></th>
 				<th data-action="sort" data-column="type" class="alignLeft">
 					Type<?= Escape($t['arrows']['type']) ?>
 				</th>
@@ -524,7 +524,6 @@ $project = $t['project'];
 							</button>
 						<?php } ?>
 					</td>
-					<td class="wide nowrap summary"><?= Escape($row['summary']) ?></td>
 					<td>
 						<button
 							type="button"
@@ -535,15 +534,23 @@ $project = $t['project'];
 							<i class="codicon codicon-copy"></i>
 						</button>
 					</td>
+					<td class="wide nowrap summary"><?= Escape($row['summary']) ?></td>
 					<td class="nowrap"><?= Escape($row['type']) ?></td>
 					<td class="nowrap"><?= Escape(date('m/d/Y', strtotime($row['modified']))) ?></td>
 					<td>
+						<?php
+						// The icon shows the current state, the title and aria-label say it in words
+						$isOpened  = ($row['status'] === 'opened');
+						$stateText = ($isOpened === true) ? 'Opened, click to close' : 'Closed, click to reopen';
+						?>
 						<button
 							type="button"
-							class="buttonWidth"
+							class="icon"
+							title="<?= Escape($stateText) ?>"
+							aria-label="<?= Escape($stateText) ?>"
 							data-action="toggleStatus"
 							data-task-id="<?= Escape($row['taskId']) ?>">
-							<?= Escape($row['status']) ?>
+							<i class="codicon <?= ($isOpened === true) ? 'codicon-issue-opened' : 'codicon-issue-closed' ?>"></i>
 						</button>
 					</td>
 					<td class="invisible description"><?= Escape($row['description']) ?></td>

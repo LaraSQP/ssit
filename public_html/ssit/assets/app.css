@@ -619,12 +619,12 @@ input[ type = "checkbox" ]
 }
 
 /* Status icons, opened is green and closed matches the dimmed closed rows */
-.icon .codicon-issue-opened
+.icon .codicon-play-circle
 {
 	color : #7fbf86;
 }
 
-.icon .codicon-issue-closed
+.icon .codicon-check-all
 {
 	color : var( --closed );
 }

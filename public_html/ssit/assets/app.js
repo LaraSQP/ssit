@@ -25,6 +25,7 @@ document.addEventListener( 'DOMContentLoaded', function()
 							   document.addEventListener( 'click',   OnClick );
 							   document.addEventListener( 'keydown', OnKeyDown );
 							   document.addEventListener( 'submit',  OnSubmit );
+							   window.addEventListener( 'beforeunload', OnBeforeUnload );
 
 							   BindPage();
 						   } );
@@ -68,9 +69,11 @@ function BindPage()
 
 	if( importFile !== null )
 	{
-		importFile.addEventListener( 'change', function()
+		importFile.addEventListener( 'change',
+									 function()
 									 {
-										 if( ( importFile.files.length > 0 ) && ( confirm( 'All current data will be replaced with the backup.\n\nAre you sure?' ) === true ) )
+										 if( ( importFile.files.length > 0 )
+											 && ( confirm( 'All current data will be replaced with the backup.\n\nAre you sure?' ) === true ) )
 										 {
 											 importFile.form.submit();
 										 }
@@ -78,6 +81,13 @@ function BindPage()
 										 importFile.value = '';
 									 } );
 	}
+
+	// Remember each list as the server has it, to tell later whether it was edited
+	document.querySelectorAll( 'form[data-list-form] select' ).forEach(
+		function( list )
+		{
+			list.dataset.original = ListValues( list );
+		} );
 }
 
 
@@ -312,6 +322,13 @@ function OnSubmit( event )
 	const form   = event.target;
 	const listId = form.dataset.listForm;
 
+	// Committing one list must not silently drop edits in the other
+	if( ConfirmDiscard( listId ) === false )
+	{
+		event.preventDefault();
+		return;
+	}
+
 	if( listId !== undefined )
 	{
 		const list = document.getElementById( listId );
@@ -331,9 +348,72 @@ function OnSubmit( event )
 }
 
 //------------------------------------------------------------------------------
+// The values of a types or categories list, in order, as one string
+function ListValues( list )
+{
+	return JSON.stringify( Array.from( list.options, ( option ) => option.value ) );
+}
+
+// The lists whose edits are not committed yet, leaving out the one being committed
+function PendingLists( exceptId )
+{
+	const names = [];
+
+	document.querySelectorAll( 'form[data-list-form] select' ).forEach( function( list )
+																		{
+																			if( ( list.id !== exceptId ) && ( ListValues( list ) !== list.dataset.original ) )
+																			{
+																				names.push( list.id );
+																			}
+																		} );
+
+	return names;
+}
+
+// Asks before an action that replaces the page would drop uncommitted list edits
+function ConfirmDiscard( exceptId )
+{
+	const names = PendingLists( exceptId );
+
+	if( names.length === 0 )
+	{
+		return true;
+	}
+
+	return confirm( 'Uncommitted changes in ' + names.join( ' and ' ) + ' will be lost.\n\nContinue?' );
+}
+
+// Warns before the browser leaves the page (reload, close, other address) with uncommitted list edits
+// Reload() lifts the warning, since ConfirmDiscard has already asked
+let allowUnload = false;
+
+function OnBeforeUnload( event )
+{
+	if( ( allowUnload === false ) && ( PendingLists( null ).length > 0 ) )
+	{
+		event.preventDefault();
+
+		// Older browsers need a value here to show their prompt
+		event.returnValue = '';
+	}
+}
+
+function Reload()
+{
+	allowUnload = true;
+
+	location.reload();
+}
+
+//------------------------------------------------------------------------------
 // Posts an action with the session's token
 function Post( action, values )
 {
+	if( ConfirmDiscard( null ) === false )
+	{
+		return;
+	}
+
 	const data = new URLSearchParams();
 
 	data.append( 'csrf',   document.querySelector( 'meta[name="csrf"]' ).content );
@@ -375,7 +455,7 @@ async function Send( data )
 		// Only the tracker page has the toolbar, the login page does not
 		if( ( response.ok === false ) || ( next.querySelector( '.toolbar' ) === null ) )
 		{
-			location.reload();
+			Reload();
 			return;
 		}
 
@@ -389,7 +469,7 @@ async function Send( data )
 	catch( error )
 	{
 		// The request may or may not have arrived, so show what the server has
-		location.reload();
+		Reload();
 	}
 	finally
 	{
